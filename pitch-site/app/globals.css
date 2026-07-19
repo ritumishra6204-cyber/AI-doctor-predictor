@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Lexend", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #F5F8FC;
+  color: #0B1E33;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #2F6FED;
+  outline-offset: 2px;
+}
+
+/* ---- Signature element: the Vitals Spine ----
+   A continuous heartbeat trace running down the page, echoing the product's
+   own "Pulse Rule" motif at hero scale. Each section gets a labeled tick,
+   like a real patient monitor — literalizing "this pitch monitors its own
+   claims" instead of a generic numbered-step marker. */
+.vitals-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #DCE4F0 4%, #DCE4F0 96%, transparent);
+}
+
+.vitals-tick {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F5F8FC;
+  border: 2px solid #17B899;
+  flex-shrink: 0;
+}
+
+.vitals-tick::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: #17B899;
+  animation: tick-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes tick-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitals-tick::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.hero-trace path {
+  fill: none;
+  stroke: #17B899;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 14;
+  animation: trace-sweep 4.5s linear infinite;
+}
+
+@keyframes trace-sweep {
+  to { stroke-dashoffset: -220; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trace path { animation: none; }
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
